@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>第三方遊戲廠商安全評估問卷</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f7fb;
+      padding: 24px 24px 24px 260px; /* 左側留空間給導覽列 */
+      padding-top: 60px;
+      color: #222;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    h2 {
+      border-left: 4px solid #4a6cf7;
+      padding-left: 8px;
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+    h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    form {
+      max-width: 1100px;
+      margin: 0 auto 40px auto;
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(15, 35, 52, 0.1);
+    }
+    fieldset {
+      border: 1px solid #dde2f2;
+      border-radius: 8px;
+      padding: 16px 18px 18px 18px;
+      margin-bottom: 18px;
+      background: #fafbff;
+    }
+    legend {
+      padding: 0 8px;
+      font-weight: 600;
+      color: #3a4a80;
+    }
+    label {
+      display: inline-block;
+      margin: 2px 8px 2px 0;
+    }
+    .item {
+      margin-bottom: 10px;
+    }
+    .item-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+    textarea, input[type="text"], input[type="email"], input[type="date"], input[type="number"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccd2e8;
+      font-size: 14px;
+      resize: vertical;
+    }
+    textarea {
+      min-height: 60px;
+    }
+    .help {
+      font-size: 12px;
+      color: #777;
+      margin-top: 2px;
+    }
+    .section-note {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .inline-group {
+      margin-bottom: 6px;
+    }
+    .inline-group label {
+      margin-right: 16px;
+    }
+    button.submit-btn {
+      background: #4a6cf7;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button.submit-btn:hover {
+      background: #3958d6;
+    }
+    .lang-switcher {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+    }
+    .lang-switcher button {
+      padding: 6px 14px;
+      font-size: 13px;
+      background: #fff;
+      color: #4a6cf7;
+      border: 1px solid #4a6cf7;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang-switcher button.active {
+      background: #4a6cf7;
+      color: #fff;
+    }
+    /* TOC Styles */
+    #toc {
+      position: fixed;
+      top: 80px;
+      left: 20px;
+      width: 220px;
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      font-size: 13px;
+    }
+    #toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    #toc li {
+      margin-bottom: 8px;
+    }
+    #toc a {
+      text-decoration: none;
+      color: #4a6cf7;
+    }
+    #toc a:hover {
+      text-decoration: underline;
+    }
+    @media print {
+      body { padding: 0; background: #fff; }
+      #toc, .lang-switcher, .submit-btn { display: none; }
+      form { box-shadow: none; max-width: 100%; margin: 0; padding: 0; }
+      fieldset { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-switcher">
+    <button type="button" data-lang="zh-TW" class="active" onclick="window.applyLang('zh-TW'); return false;">繁體中文</button>
+    <button type="button" data-lang="zh-CN" onclick="window.applyLang('zh-CN'); return false;">简体中文</button>
+    <button type="button" data-lang="en" onclick="window.applyLang('en'); return false;">English</button>
+  </div>
+
+  <div id="toc">
+    <b data-i18n="toc_title">目錄導覽</b>
+    <ul>
+      <li><a href="#sec-basic" data-i18n="basic_info">基本資訊</a></li>
+      <li><a href="#sec-1" data-i18n="sec1">一、基礎安全防護</a></li>
+      <li><a href="#sec-2" data-i18n="sec2">二、API 安全機制</a></li>
+      <li><a href="#sec-3" data-i18n="sec3">三、生產環境與操作管控</a></li>
+      <li><a href="#sec-4" data-i18n="sec4">四、網路與訪問控制</a></li>
+      <li><a href="#sec-5" data-i18n="sec5">五、資金與結算安全</a></li>
+      <li><a href="#sec-6" data-i18n="sec6">六、對帳與風控</a></li>
+      <li><a href="#sec-7" data-i18n="sec7">七、開發流程與變更管理</a></li>
+      <li><a href="#sec-8" data-i18n="sec8">八、弱點管理與滲透測試</a></li>
+      <li><a href="#sec-9" data-i18n="sec9">九、日誌、監控與事件處理</a></li>
+      <li><a href="#sec-10" data-i18n="sec10">十、資料保護與隱私</a></li>
+      <li><a href="#sec-11" data-i18n="sec11">十一、備援與災難復原</a></li>
+      <li><a href="#sec-12" data-i18n="sec12">十二、帳號、認證與權限管理</a></li>
+      <li><a href="#sec-13" data-i18n="sec13">十三、遊戲風控與公平性</a></li>
+      <li><a href="#sec-14" data-i18n="sec14">十四、其他補充說明</a></li>
+      <li><a href="#sec-15" data-i18n="sec15">十五、附件清單</a></li>
+    </ul>
+  </div>
+
+  <h1 data-i18n="title">第三方遊戲廠商安全評估問卷</h1>
+  <p class="section-note" style="text-align:center;" data-i18n="intro">
+    請貴司依據實際狀況詳實填寫本問卷，以便雙方進行安全與風險評估。若有補充說明，請使用各題之備註欄。
+  </p>
+
+  <form>
+    <h2 id="sec-basic" data-i18n="basic_info">基本資訊</h2>
+    <fieldset>
+      <div class="item">
+        <span class="item-title" data-i18n="vendor_name">廠商名稱</span>
+        <input type="text" name="vendor_name">
+      </div>
+      <div class="item">
+        <span class="item-title" data-i18n="contact_name">聯繫人姓名</span>
+        <input type="text" name="contact_name">
+      </div>
+      <div class="item">
+        <span class="item-title" data-i18n="contact_email">聯繫人 Email</span>
+        <input type="email" name="contact_email">
+      </div>
+      <div class="item">
+        <span class="item-title" data-i18n="date">填寫日期</span>
+        <input type="date" name="date">
+      </div>
+    </fieldset>
+
+    <h2 id="sec-1" data-i18n="sec1">一、基礎安全防護</h2>
+
+    <fieldset>
+      <legend data-i18n="waf_legend">1.1 WAF（Web Application Firewall）</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="waf_deploy_q">1.1 是否已部署 WAF？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="waf_deploy" value="deployed"> <span data-i18n="deployed">已部署</span></label>
+          <label><input type="radio" name="waf_deploy" value="not_deployed"> <span data-i18n="not_deployed">未部署</span></label>
+          <label><input type="radio" name="waf_deploy" value="planned"> <span data-i18n="planned">計畫中</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="waf_owasp_q">1.1.a 是否在 WAF 規則中強制攔截（Block）常見 OWASP Top 10 攻擊類型？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="waf_owasp" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="waf_owasp" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="waf_bot_q">1.1.b 是否啟用 Bot 防護（如機器人流量偵測與阻擋）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="waf_bot" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="waf_bot" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="waf_challenge_q">1.1.c 是否啟用 Challenge 模式（如 CAPTCHA、JavaScript Challenge 等）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="waf_challenge" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="waf_challenge" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="waf_custom_q">1.1.d 是否有針對業務特性自訂 WAF 規則？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="waf_custom_rule" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="waf_custom_rule" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="waf_type_q">1.1.e WAF 類型（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="waf_type" value="cloud"> <span data-i18n="waf_cloud">雲端 WAF（如 Cloudflare、AWS WAF 等）</span></label>
+          <label><input type="checkbox" name="waf_type" value="onprem"> <span data-i18n="waf_onprem">本地／自建 WAF</span></label>
+          <label><input type="checkbox" name="waf_type" value="cdn"> <span data-i18n="waf_cdn">CDN 內建 WAF</span></label>
+          <label><input type="checkbox" name="waf_type" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="waf_scope_q">1.1.f WAF 主要保護範圍（例如：前台網站、API 等）</span>
+        <textarea name="waf_scope"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="waf_comment_q">1.1.g WAF 補充說明</span>
+        <textarea name="waf_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="ratelimit_legend">1.2 Rate Limit（流量／請求限制）</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ratelimit_q">1.2 是否有實施 Rate Limit？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ratelimit" value="implemented"> <span data-i18n="implemented">已實施</span></label>
+          <label><input type="radio" name="ratelimit" value="not_implemented"> <span data-i18n="not_implemented">未實施</span></label>
+          <label><input type="radio" name="ratelimit" value="planned"> <span data-i18n="planned">計畫中</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ratelimit_dim_q">1.2.a Rate Limit 控制維度（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="ratelimit_dim" value="ip"> <span data-i18n="by_ip">依 IP</span></label>
+          <label><input type="checkbox" name="ratelimit_dim" value="account"> <span data-i18n="by_account">依帳號／玩家 ID</span></label>
+          <label><input type="checkbox" name="ratelimit_dim" value="apikey"> <span data-i18n="by_apikey">依 API Key</span></label>
+          <label><input type="checkbox" name="ratelimit_dim" value="endpoint"> <span data-i18n="by_endpoint">依 Endpoint 路由</span></label>
+          <label><input type="checkbox" name="ratelimit_dim" value="device"> <span data-i18n="by_device">依設備指紋／User-Agent</span></label>
+          <label><input type="checkbox" name="ratelimit_dim" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ratelimit_rules_q">1.2.b Rate Limit 具體限制示例</span>
+        <div class="help" data-i18n="ratelimit_rules_help">例如：每 IP 每分鐘最多 X 次請求、每 API Key 每秒 Y 次等。</div>
+        <textarea name="ratelimit_rules"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ratelimit_over_q">1.2.c 超量請求的處理方式（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="ratelimit_over" value="429"> <span data-i18n="resp_429">回傳錯誤碼（如 429）</span></label>
+          <label><input type="checkbox" name="ratelimit_over" value="temp_block"> <span data-i18n="temp_block">暫時封鎖 IP／帳號</span></label>
+          <label><input type="checkbox" name="ratelimit_over" value="risk_watch"> <span data-i18n="risk_watch">加入風控觀察名單</span></label>
+          <label><input type="checkbox" name="ratelimit_over" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ratelimit_comment_q">1.2.d Rate Limit 補充說明</span>
+        <textarea name="ratelimit_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="ddos_legend">1.3 DDoS 防護</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ddos_q">1.3 是否已部署 DDoS 防護？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ddos" value="deployed"> <span data-i18n="deployed">已部署</span></label>
+          <label><input type="radio" name="ddos" value="not_deployed"> <span data-i18n="not_deployed">未部署</span></label>
+          <label><input type="radio" name="ddos" value="planned"> <span data-i18n="planned">計畫中</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ddos_type_q">1.3.a DDoS 防護方式（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="ddos_type" value="cloud"> <span data-i18n="ddos_cloud">雲端 DDoS 防護服務（如 Cloudflare、AWS Shield 等）</span></label>
+          <label><input type="checkbox" name="ddos_type" value="isp"> <span data-i18n="ddos_isp">ISP／機房提供防護</span></label>
+          <label><input type="checkbox" name="ddos_type" value="self"> <span data-i18n="ddos_self">自建流量清洗措施</span></label>
+          <label><input type="checkbox" name="ddos_type" value="blackhole"> <span data-i18n="ddos_blackhole">流量黑洞／限流策略</span></label>
+          <label><input type="checkbox" name="ddos_type" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ddos_exp_q">1.3.b 是否曾遭遇較大規模 DDoS 攻擊？如有，請簡述攻擊情況與處理方式。</span>
+        <textarea name="ddos_experience"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ddos_comment_q">1.3.c DDoS 防護補充說明</span>
+        <textarea name="ddos_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-2" data-i18n="sec2">二、API 安全機制</h2>
+
+    <fieldset>
+      <legend data-i18n="api_sign_legend">2.1 API 簽名機制</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="api_sign_q">2.1 是否有實施 API 簽名機制？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="api_sign" value="all"> <span data-i18n="api_all">已實施（全量 API）</span></label>
+          <label><input type="radio" name="api_sign" value="partial"> <span data-i18n="api_partial">部分實施（僅關鍵介面）</span></label>
+          <label><input type="radio" name="api_sign" value="none"> <span data-i18n="api_none">未實施</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="api_algo_q">2.1.a 目前使用的 API 簽名算法</span>
+        <div class="help" data-i18n="api_algo_help">例如：HMAC-SHA256、RSA、ECDSA 等。</div>
+        <textarea name="api_sign_algo"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="api_replay_q">2.1.b 是否有防重放機制？（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="api_replay" value="timestamp"> <span data-i18n="replay_ts">使用時間戳＋過期時間</span></label>
+          <label><input type="checkbox" name="api_replay" value="nonce"> <span data-i18n="replay_nonce">使用 Nonce／唯一請求 ID</span></label>
+          <label><input type="checkbox" name="api_replay" value="store"> <span data-i18n="replay_store">伺服器端儲存短期 Nonce 防重複</span></label>
+          <label><input type="checkbox" name="api_replay" value="none"> <span data-i18n="replay_none">尚未實施</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="api_sign_comment_q">2.1.c API 簽名與防重放補充說明</span>
+        <textarea name="api_sign_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="key_rot_legend">2.2 Key Rotation 支援</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="key_rot_q">2.2 是否支援 API Key Rotation（金鑰輪換）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="key_rotation" value="seamless"> <span data-i18n="rot_seamless">支持，可無縫切換新 Key</span></label>
+          <label><input type="radio" name="key_rotation" value="downtime"> <span data-i18n="rot_downtime">支持，但需短暫停機或中斷</span></label>
+          <label><input type="radio" name="key_rotation" value="no"> <span data-i18n="rot_no">不支持</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="key_rot_mode_q">2.2.a Key Rotation 的輪換方式</span>
+        <div class="inline-group">
+          <label><input type="radio" name="key_rotation_mode" value="dual"> <span data-i18n="rot_dual">同時啟用新舊兩組 Key（灰度切換）</span></label>
+          <label><input type="radio" name="key_rotation_mode" value="single"> <span data-i18n="rot_single">僅單一 Key，有效期內需手動替換</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="key_rot_period_q">2.2.b 建議的 Key 輪換週期（例如：每 3 個月、每 6 個月等）</span>
+        <textarea name="key_rotation_period"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="key_rot_comment_q">2.2.c Key Rotation 補充說明</span>
+        <textarea name="key_rotation_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="api_scope_legend">2.3 API 權限分級</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="api_scope_q">2.3 是否支援 API 權限分級？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="api_scope" value="yes"> <span data-i18n="support">支持</span></label>
+          <label><input type="radio" name="api_scope" value="partial"> <span data-i18n="partial">部分支持</span></label>
+          <label><input type="radio" name="api_scope" value="no"> <span data-i18n="rot_no">不支持</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="api_scope_types_q">2.3.a 權限分級類型說明</span>
+        <div class="help" data-i18n="api_scope_types_help">例如：只讀、讀寫、資金相關、高危操作等。</div>
+        <textarea name="api_scope_types"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="api_keysplit_q">2.3.b 是否支援不同 API Key 綁定不同功能模組（如投注／結算／報表分開）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="api_scope_keysplit" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="api_scope_keysplit" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="api_scope_comment_q">2.3.c API 權限分級補充說明</span>
+        <textarea name="api_scope_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="transport_legend">2.4 傳輸加密與通訊安全</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="https_q">2.4 是否強制使用 HTTPS（HTTPS only），禁止純 HTTP 存取 API？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="https_only" value="yes"> <span data-i18n="https_yes">是，全面強制</span></label>
+          <label><input type="radio" name="https_only" value="partial"> <span data-i18n="https_partial">僅部分服務強制</span></label>
+          <label><input type="radio" name="https_only" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="tls_q">2.4.a API 服務所支援的 TLS 最低版本為何？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="tls_min_version" value="1_3"> <span data-i18n="tls13">TLS 1.3</span></label>
+          <label><input type="radio" name="tls_min_version" value="1_2"> <span data-i18n="tls12">TLS 1.2</span></label>
+          <label><input type="radio" name="tls_min_version" value="lower"> <span data-i18n="tls_low">TLS 1.1 或以下</span></label>
+          <label><input type="radio" name="tls_min_version" value="unknown"> <span data-i18n="unknown">不確定</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="mtls_q">2.4.b 是否支援或強制使用 mTLS（雙向憑證驗證）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="mtls" value="required"> <span data-i18n="mtls_required">是，對合作方強制 mTLS</span></label>
+          <label><input type="radio" name="mtls" value="optional"> <span data-i18n="mtls_optional">支援，但非強制</span></label>
+          <label><input type="radio" name="mtls" value="no"> <span data-i18n="rot_no">不支援</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="cert_renew_q">2.4.c 是否有 API 憑證自動輪換機制（例如透過 ACME / 自動化部署）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="cert_auto_renew" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="cert_auto_renew" value="partial"> <span data-i18n="cert_partial">部分服務有</span></label>
+          <label><input type="radio" name="cert_auto_renew" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="http_fallback_q">2.4.d API 是否允許 HTTP fallback（在特定情境下可使用 HTTP）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="http_fallback" value="no"> <span data-i18n="http_no">否，完全不允許</span></label>
+          <label><input type="radio" name="http_fallback" value="internal"> <span data-i18n="http_internal">僅內部網路或測試環境允許</span></label>
+          <label><input type="radio" name="http_fallback" value="yes"> <span data-i18n="http_yes">是，對外部也允許</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="transport_comment_q">2.4.e 傳輸加密與通訊安全補充說明</span>
+        <textarea name="transport_security_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-3" data-i18n="sec3">三、生產環境與操作管控</h2>
+
+    <fieldset>
+      <legend data-i18n="env_legend">3.1 生產環境分權與環境隔離</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="env_q">3.1 是否有開發／測試／生產環境隔離？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="env_isolation" value="strict"> <span data-i18n="strict">已實施嚴格隔離</span></label>
+          <label><input type="radio" name="env_isolation" value="partial"> <span data-i18n="partial_env">部分實施隔離</span></label>
+          <label><input type="radio" name="env_isolation" value="none"> <span data-i18n="none">未明確隔離</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="prod_access_q">3.1.a 是否禁止開發人員直接連線生產資料庫或主機？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="prod_access_dev" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="prod_access_dev" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="env_comment_q">3.1.b 環境隔離與分權補充說明</span>
+        <textarea name="env_isolation_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="op_legend">3.2 操作審批機制</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="op_q">3.2 是否有正式的操作審批機制？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="op_approval" value="full"> <span data-i18n="op_full">已實施完整審批（含記錄）</span></label>
+          <label><input type="radio" name="op_approval" value="partial"> <span data-i18n="op_partial">僅針對部分敏感操作</span></label>
+          <label><input type="radio" name="op_approval" value="none"> <span data-i18n="api_none">未實施</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="op_scope_q">3.2.a 需經審批的操作範圍（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="op_approval_scope" value="key"> <span data-i18n="op_key">金鑰／憑證發放與變更</span></label>
+          <label><input type="checkbox" name="op_approval_scope" value="config"> <span data-i18n="op_config">配置變更（含賠率、限額等）</span></label>
+          <label><input type="checkbox" name="op_approval_scope" value="release"> <span data-i18n="op_release">版本發布／回滾</span></label>
+          <label><input type="checkbox" name="op_approval_scope" value="batch"> <span data-i18n="op_batch">批次資料匯入／更正</span></label>
+          <label><input type="checkbox" name="op_approval_scope" value="fund"> <span data-i18n="op_fund">玩家帳務／資金手工調整</span></label>
+          <label><input type="checkbox" name="op_approval_scope" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="op_flow_q">3.2.b 操作審批流程簡述</span>
+        <textarea name="op_approval_flow"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="op_comment_q">3.2.c 操作審批補充說明</span>
+        <textarea name="op_approval_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="account_legend">3.3 離職／調崗帳號自動回收機制</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="account_q">3.3 是否有離職／調崗帳號自動回收機制？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="account_revoke" value="auto"> <span data-i18n="account_auto">已有自動化流程</span></label>
+          <label><input type="radio" name="account_revoke" value="manual"> <span data-i18n="account_manual">有人工流程，非自動化</span></label>
+          <label><input type="radio" name="account_revoke" value="none"> <span data-i18n="api_none">未實施</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="account_close_q">3.3.a 帳號關閉時效</span>
+        <div class="inline-group">
+          <label><input type="radio" name="account_close_time" value="immediate"> <span data-i18n="immediate">即刻</span></label>
+          <label><input type="radio" name="account_close_time" value="1day"> <span data-i18n="in_1day">1 天內</span></label>
+          <label><input type="radio" name="account_close_time" value="more"> <span data-i18n="over_1day">超過 1 天</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="account_scope_q">3.3.b 帳號回收涵蓋範圍（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="account_scope" value="backend"> <span data-i18n="account_backend">後台管理帳號</span></label>
+          <label><input type="checkbox" name="account_scope" value="ops"> <span data-i18n="account_ops">系統維運／SSH／資料庫帳號</span></label>
+          <label><input type="checkbox" name="account_scope" value="thirdparty"> <span data-i18n="account_third">第三方服務帳號（如雲平台）</span></label>
+          <label><input type="checkbox" name="account_scope" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="account_comment_q">3.3.c 帳號回收機制補充說明</span>
+        <textarea name="account_revoke_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="supply_legend">3.4 供應鏈與人員安全</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="bg_check_q">3.4 是否對關鍵職務員工進行背景調查（例如：財務、人員、系統管理員等）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="bg_check" value="all"> <span data-i18n="bg_all">是，所有員工皆需</span></label>
+          <label><input type="radio" name="bg_check" value="key_roles"> <span data-i18n="bg_key">僅關鍵職務</span></label>
+          <label><input type="radio" name="bg_check" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="nda_q">3.4.a 是否要求員工簽署保密協議（NDA 或合約條款）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="nda" value="yes"> <span data-i18n="nda_yes">是，所有相關人員皆需</span></label>
+          <label><input type="radio" name="nda" value="partial"> <span data-i18n="nda_partial">僅部分人員</span></label>
+          <label><input type="radio" name="nda" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="vpn_q">3.4.b 是否限制遠端 VPN 存取（例如僅允許公司設備、MFA、多重驗證、特定地區 IP 等）？如有，請簡述。</span>
+        <textarea name="vpn_policy"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="lp_q">3.4.c 是否定期進行最小權限原則（Least Privilege）與帳號權限審查？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="lp_review" value="quarterly"> <span data-i18n="lp_quarterly">是，每季一次</span></label>
+          <label><input type="radio" name="lp_review" value="yearly"> <span data-i18n="lp_yearly">是，每年一次</span></label>
+          <label><input type="radio" name="lp_review" value="ad_hoc"> <span data-i18n="lp_ad-hoc">僅在人員異動時</span></label>
+          <label><input type="radio" name="lp_review" value="no"> <span data-i18n="lp_none">尚未建立固定審查機制</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-4" data-i18n="sec4">四、網路與訪問控制</h2>
+
+    <fieldset>
+      <legend data-i18n="ip_legend">4.1 IP 白名單機制</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ip_required_q">4.1 合作方是否必須在 IP 白名單內才能存取貴司 API／後台？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ip_whitelist_required" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="ip_whitelist_required" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ip_flow_q">4.1.a IP 加白申請與變更流程（包含申請方式、審批角色、生效方式）</span>
+        <textarea name="ip_whitelist_flow"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ip_time_q">4.1.b IP 加白預估生效時長</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ip_whitelist_time" value="instant"> <span data-i18n="ip_instant">即時／幾分鐘內</span></label>
+          <label><input type="radio" name="ip_whitelist_time" value="1h"> <span data-i18n="ip_1h">1 小時內</span></label>
+          <label><input type="radio" name="ip_whitelist_time" value="1d"> <span data-i18n="ip_1d">1 天內</span></label>
+          <label><input type="radio" name="ip_whitelist_time" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ip_review_q">4.1.c 是否定期檢視與清理不再使用的白名單 IP？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ip_whitelist_review" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="ip_whitelist_review" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ip_comment_q">4.1.d IP 白名單機制補充說明</span>
+        <textarea name="ip_whitelist_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-5" data-i18n="sec5">五、資金與結算安全</h2>
+
+    <fieldset>
+      <legend data-i18n="settlement_legend">5.1 結算冪等機制</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="settlement_q">5.1 是否保證同一 bet ID 僅能結算一次（冪等性）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="settlement_idempotent" value="full"> <span data-i18n="settlement_full">是，具完全冪等保證</span></label>
+          <label><input type="radio" name="settlement_idempotent" value="partial"> <span data-i18n="settlement_partial">部分情況冪等</span></label>
+          <label><input type="radio" name="settlement_idempotent" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="settlement_way_q">5.1.a 冪等實現方式（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="settlement_idempotent_way" value="unique_bet"> <span data-i18n="settlement_unique">以 bet ID 作為唯一鍵，重複請求直接拒絕／返回相同結果</span></label>
+          <label><input type="checkbox" name="settlement_idempotent_way" value="status_store"> <span data-i18n="settlement_store">伺服器端記錄結算狀態與結果</span></label>
+          <label><input type="checkbox" name="settlement_idempotent_way" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="settlement_behavior_q">5.1.b 收到重複結算請求時的回應行為</span>
+        <textarea name="settlement_idempotent_behavior"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="settlement_comment_q">5.1.c 結算冪等機制補充說明</span>
+        <textarea name="settlement_idempotent_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="fund_legend">5.2 資金介面雙向確認</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="fund_q">5.2 資金相關操作（如充值、扣款、派彩）是否支援雙方系統雙向確認機制？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="fund_two_way" value="yes"> <span data-i18n="fund_yes">是，雙方系統互相確認後才視為最終成功</span></label>
+          <label><input type="radio" name="fund_two_way" value="oneway"> <span data-i18n="fund_oneway">僅一方確認</span></label>
+          <label><input type="radio" name="fund_two_way" value="no"> <span data-i18n="rot_no">不支援</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="fund_flow_q">5.2.a 請簡述資金雙向確認流程（含重試機制與失敗處理）。</span>
+        <textarea name="fund_two_way_flow"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="fund_alert_q">5.2.b 資金不一致時，是否有自動比對或告警機制？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="fund_alert" value="yes"> <span data-i18n="have">有</span></label>
+          <label><input type="radio" name="fund_alert" value="no"> <span data-i18n="none_val">無</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="fund_comment_q">5.2.c 資金介面相關補充說明</span>
+        <textarea name="fund_two_way_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-6" data-i18n="sec6">六、對帳與風控</h2>
+
+    <fieldset>
+      <legend data-i18n="recon_legend">6.1 對帳機制（Reconciliation）</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="recon_q">6.1 是否支持與我方建立正式對帳機制？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="recon_support" value="standard"> <span data-i18n="recon_standard">支持，已有標準流程</span></label>
+          <label><input type="radio" name="recon_support" value="custom"> <span data-i18n="recon_custom">支持，可依合作需求客製</span></label>
+          <label><input type="radio" name="recon_support" value="no"> <span data-i18n="recon_no">暫不支持</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="recon_freq_q">6.1.a 對帳頻率</span>
+        <div class="inline-group">
+          <label><input type="radio" name="recon_freq" value="realtime"> <span data-i18n="realtime">即時／準即時</span></label>
+          <label><input type="radio" name="recon_freq" value="hourly"> <span data-i18n="hourly">每小時</span></label>
+          <label><input type="radio" name="recon_freq" value="daily"> <span data-i18n="daily">每日</span></label>
+          <label><input type="radio" name="recon_freq" value="weekly"> <span data-i18n="weekly">每周</span></label>
+          <label><input type="radio" name="recon_freq" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="recon_method_q">6.1.b 對帳方式（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="recon_method" value="file"> <span data-i18n="recon_file">檔案交換（如 SFTP、雲端儲存）</span></label>
+          <label><input type="checkbox" name="recon_method" value="api"> <span data-i18n="recon_api">對帳 API 查詢</span></label>
+          <label><input type="checkbox" name="recon_method" value="report"> <span data-i18n="recon_report">報表下載</span></label>
+          <label><input type="checkbox" name="recon_method" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="recon_incident_q">6.1.c 對帳異常處理流程（包含責任與預計回應時效）。</span>
+        <textarea name="recon_incident_flow"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="recon_comment_q">6.1.d 對帳機制補充說明</span>
+        <textarea name="recon_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="risk_legend">6.2 風控保障</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="risk_q">6.2 貴司是否具備以下風控機制？（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="risk_measures" value="abnormal_bet"> <span data-i18n="risk_abnormal">異常投注偵測</span></label>
+          <label><input type="checkbox" name="risk_measures" value="high_bet"> <span data-i18n="risk_high">大額／高頻投注風控</span></label>
+          <label><input type="checkbox" name="risk_measures" value="aml"> <span data-i18n="risk_aml">洗錢防制（AML）</span></label>
+          <label><input type="checkbox" name="risk_measures" value="fraud"> <span data-i18n="risk_fraud">欺詐防護（如盜刷／冒用）</span></label>
+          <label><input type="checkbox" name="risk_measures" value="fund"> <span data-i18n="risk_fund">資金異常監控</span></label>
+          <label><input type="checkbox" name="risk_measures" value="linked"> <span data-i18n="risk_linked">關聯帳號／組織化套利偵測</span></label>
+          <label><input type="checkbox" name="risk_measures" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="risk_detail_q">6.2.a 請說明上述風控機制的實際作法與規則。</span>
+        <textarea name="risk_detail"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="risk_team_q">6.2.b 是否有專門風控團隊或風控系統工具？如有，請簡要描述。</span>
+        <textarea name="risk_team_tool"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="risk_comment_q">6.2.c 風控相關補充說明</span>
+        <textarea name="risk_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-7" data-i18n="sec7">七、開發流程與變更管理</h2>
+
+    <fieldset>
+      <legend data-i18n="sdlc_legend">7.1 安全開發與變更管理</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="sdlc_q">7.1 是否導入安全開發生命週期（SSDLC）相關流程？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ssdlc" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="ssdlc" value="partial"> <span data-i18n="partial">部分</span></label>
+          <label><input type="radio" name="ssdlc" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="code_review_q">7.1.a 是否強制程式碼 Review 才能併入主幹／上線？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="code_review" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="code_review" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="sec_scan_q">7.1.b 是否有自動化安全掃描（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="sec_scan" value="sast"> <span data-i18n="sast">靜態程式碼掃描（SAST）</span></label>
+          <label><input type="checkbox" name="sec_scan" value="sca"> <span data-i18n="sca">依賴套件漏洞掃描（SCA）</span></label>
+          <label><input type="checkbox" name="sec_scan" value="container"> <span data-i18n="container_scan">容器映像檔掃描</span></label>
+          <label><input type="checkbox" name="sec_scan" value="none"> <span data-i18n="scan_none">尚未實施</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="change_flow_q">7.1.c 版本變更與發布流程簡述（含風險評估與回滾機制）。</span>
+        <textarea name="change_release_flow"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="change_comment_q">7.1.d 開發與變更補充說明</span>
+        <textarea name="change_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-8" data-i18n="sec8">八、弱點管理與滲透測試</h2>
+
+    <fieldset>
+      <legend data-i18n="vuln_legend">8.1 弱點管理</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="vuln_q">8.1 是否定期對外部服務進行弱點掃描？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="vuln_scan" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="vuln_scan" value="partial"> <span data-i18n="partial">部分</span></label>
+          <label><input type="radio" name="vuln_scan" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="vuln_freq_q">8.1.a 弱點掃描頻率</span>
+        <div class="inline-group">
+          <label><input type="radio" name="vuln_scan_freq" value="weekly"> <span data-i18n="vuln_weekly">每週</span></label>
+          <label><input type="radio" name="vuln_scan_freq" value="monthly"> <span data-i18n="vuln_monthly">每月</span></label>
+          <label><input type="radio" name="vuln_scan_freq" value="quarterly"> <span data-i18n="vuln_quarterly">每季</span></label>
+          <label><input type="radio" name="vuln_scan_freq" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="vuln_sla_q">8.1.b 是否有漏洞修補 SLA（例如：高風險 7 天內修復）？如有，請說明。</span>
+        <textarea name="vuln_sla"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="pentest_legend">8.2 滲透測試</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="pentest_q">8.2 是否進行定期滲透測試？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="pentest" value="yearly"> <span data-i18n="pentest_yearly">每年委外</span></label>
+          <label><input type="radio" name="pentest" value="irregular"> <span data-i18n="pentest_irregular">不定期委外</span></label>
+          <label><input type="radio" name="pentest" value="internal"> <span data-i18n="pentest_internal">內部自辦</span></label>
+          <label><input type="radio" name="pentest" value="none"> <span data-i18n="pentest_none">尚未實施</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="pentest_report_q">8.2.a 是否可提供最近一次滲透測試摘要或確認函（如有）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="pentest_report" value="yes"> <span data-i18n="pentest_provide">可提供</span></label>
+          <label><input type="radio" name="pentest_report" value="no"> <span data-i18n="pentest_no">暫不提供</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="pentest_scope_q">8.2.b 滲透測試涵蓋範圍（例如：Web / API / 後台 / App 等）</span>
+        <textarea name="pentest_scope"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-9" data-i18n="sec9">九、日誌、監控與事件處理</h2>
+
+    <fieldset>
+      <legend data-i18n="audit_legend">9.1 日誌與審計</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="audit_q">9.1 是否對以下操作保留審計日誌？（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="audit_log" value="login"> <span data-i18n="audit_login">登入／登出</span></label>
+          <label><input type="checkbox" name="audit_log" value="role"> <span data-i18n="audit_role">權限變更</span></label>
+          <label><input type="checkbox" name="audit_log" value="config"> <span data-i18n="audit_config">配置變更（含賠率、限額等）</span></label>
+          <label><input type="checkbox" name="audit_log" value="fund"> <span data-i18n="audit_fund">資金操作（充值、扣款、派彩）</span></label>
+          <label><input type="checkbox" name="audit_log" value="adjust"> <span data-i18n="audit_adjust">玩家帳務調整</span></label>
+          <label><input type="checkbox" name="audit_log" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="log_retention_q">9.1.a 日誌保存期限</span>
+        <textarea name="log_retention"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="monitor_legend">9.2 監控與事件處理</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="monitor_q">9.2 是否 24/7 監控關鍵指標（如流量、錯誤率、異常投注、資金異常等）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="monitor_247" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="monitor_247" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="soc_q">9.2.a 是否有專門 SOC／安全團隊或外包監控服務？如有，請說明。</span>
+        <textarea name="soc_info"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ir_q">9.2.b 是否有正式資安事件處理流程（Incident Response Plan）？如有，請簡述與通知合作方時效。</span>
+        <textarea name="ir_plan"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ir_sla_q">9.2.c 發生重大資安事件時，最遲於多久內通知合作方？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ir_notify_sla" value="24h"> <span data-i18n="ir_24h">24 小時內</span></label>
+          <label><input type="radio" name="ir_notify_sla" value="72h"> <span data-i18n="ir_72h">72 小時內</span></label>
+          <label><input type="radio" name="ir_notify_sla" value="7d"> <span data-i18n="ir_7d">7 天內</span></label>
+          <label><input type="radio" name="ir_notify_sla" value="other"> <span data-i18n="ir_other">其他（請於下方說明）</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ir_24h_q">9.2.d 是否承諾於 24 小時內提供至少初步通報（包含影響範圍與暫時性管控措施）？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ir_24h_commit" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="ir_24h_commit" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ir_rca_q">9.2.e 事件結束後，是否提供正式的 RCA（Root Cause Analysis）根因分析報告？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="ir_rca" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="ir_rca" value="case_by_case"> <span data-i18n="rca_case">視情況提供</span></label>
+          <label><input type="radio" name="ir_rca" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="ir_comment_q">9.2.f 事故通報 SLA 與 RCA 補充說明</span>
+        <textarea name="ir_sla_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-10" data-i18n="sec10">十、資料保護與隱私</h2>
+
+    <fieldset>
+      <legend data-i18n="data_legend">10.1 資料最小化與脫敏</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="data_min_q">10.1 是否遵守最小必要原則，只保留必要的玩家資料？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="data_min" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="data_min" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="data_mask_q">10.1.a 報表／對帳資料是否有脫敏處理？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="data_mask" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="data_mask" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="data_retention_legend">10.2 資料保留與刪除</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="data_retention_q">10.2 是否有正式的資料保留政策與自動刪除機制？如有，請概要說明與主要保留期限。</span>
+        <textarea name="data_retention_policy"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-11" data-i18n="sec11">十一、備援、災難復原與業務持續</h2>
+
+    <fieldset>
+      <legend data-i18n="backup_legend">11.1 備份與演練</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="backup_q">11.1 關鍵資料庫與交易資料備份頻率與保存位置（含是否異地備份）。</span>
+        <textarea name="backup_strategy"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="backup_drill_q">11.1.a 是否定期進行備份還原演練？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="backup_drill" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="backup_drill" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="dr_legend">11.2 災難復原目標</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="dr_q">11.2 是否訂定 RPO / RTO 目標？如有，請寫明主要系統之 RPO / RTO。</span>
+        <textarea name="dr_rpo_rto"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="dr_plan_q">11.2.a 當單一機房／Region 故障時的應對方案。</span>
+        <textarea name="dr_plan"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-12" data-i18n="sec12">十二、帳號、認證與權限管理</h2>
+
+    <fieldset>
+      <legend data-i18n="mfa_legend">12.1 認證與 MFA</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="mfa_q">12.1 後台管理與關鍵系統是否強制啟用 MFA？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="mfa" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="mfa" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="sso_q">12.1.a 是否支援 SSO／企業 IdP（如 Azure AD、Okta）整合？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="sso" value="yes"> <span data-i18n="yes">是</span></label>
+          <label><input type="radio" name="sso" value="no"> <span data-i18n="no">否</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="rbac_legend">12.2 權限管理與金鑰管理</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="rbac_q">12.2 是否採用角色為基礎之權限控管（RBAC），並禁止共用帳號？</span>
+        <textarea name="rbac_policy"></textarea>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="key_mgmt_q">12.2.a 金鑰、密碼是否集中管理於安全服務（如 Vault、KMS），並具審計紀錄？</span>
+        <textarea name="key_mgmt"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-13" data-i18n="sec13">十三、遊戲風控與公平性</h2>
+
+    <fieldset>
+      <legend data-i18n="game_risk_legend">13.1 風控策略</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="game_risk_q">13.1 是否對以下對象設置投注／賠付風控規則？（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="game_risk_target" value="player"> <span data-i18n="single_player">單玩家</span></label>
+          <label><input type="checkbox" name="game_risk_target" value="ip"> <span data-i18n="single_ip">單 IP</span></label>
+          <label><input type="checkbox" name="game_risk_target" value="device"> <span data-i18n="single_device">單設備</span></label>
+          <label><input type="checkbox" name="game_risk_target" value="agent"> <span data-i18n="single_agent">單渠道／代理</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="game_risk_detail_q">13.1.a 對高頻／高額投注、套利、多帳號協同行為之偵測與處置機制說明。</span>
+        <textarea name="game_risk_measures"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="rng_legend">13.2 遊戲公平性與 RNG 控管</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="rng_q">13.2 遊戲結果／RNG 是否可能被內部人員任意操控？</span>
+        <div class="inline-group">
+          <label><input type="radio" name="rng_control" value="no"> <span data-i18n="rng_no">否，已有技術與流程防範</span></label>
+          <label><input type="radio" name="rng_control" value="partial"> <span data-i18n="rng_partial">有潛在風險，部分可調整</span></label>
+          <label><input type="radio" name="rng_control" value="yes"> <span data-i18n="rng_yes">未特別限制</span></label>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title" data-i18n="rng_adjust_q">13.2.a 對遊戲結果、賠率、返還率調整是否有審批與審計紀錄？請說明。</span>
+        <textarea name="rng_adjust_process"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-14" data-i18n="sec14">十四、其他補充說明</h2>
+
+    <fieldset>
+      <legend data-i18n="other_legend">14.1 其他補充說明</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="other_q">14.1 請補充任何與安全、合規、對接相關的其他說明。</span>
+        <textarea name="other_comment"></textarea>
+      </div>
+    </fieldset>
+
+    <h2 id="sec-15" data-i18n="sec15">十五、附件清單</h2>
+
+    <fieldset>
+      <legend data-i18n="attach_legend">15.1 附件清單（如有）</legend>
+
+      <div class="item">
+        <span class="item-title" data-i18n="attach_q">15.1 可提供之附件（可複選）</span>
+        <div class="inline-group">
+          <label><input type="checkbox" name="attachment" value="arch"> <span data-i18n="attach_arch">安全架構說明</span></label>
+          <label><input type="checkbox" name="attachment" value="api"> <span data-i18n="attach_api">API 安全規範</span></label>
+          <label><input type="checkbox" name="attachment" value="recon_doc"> <span data-i18n="attach_recon">對帳流程文件</span></label>
+          <label><input type="checkbox" name="attachment" value="risk_whitepaper"> <span data-i18n="attach_risk">風控白皮書</span></label>
+          <label><input type="checkbox" name="attachment" value="pentest"> <span data-i18n="attach_pentest">滲透測試／弱點掃描摘要報告</span></label>
+          <label><input type="checkbox" name="attachment" value="bcp_dr"> <span data-i18n="attach_bcp">BCP／DR 計畫摘要</span></label>
+          <label><input type="checkbox" name="attachment" value="other"> <span data-i18n="other">其他</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div style="text-align:center; margin-top:24px;">
+      <button type="submit" class="submit-btn" data-i18n="submit_btn">提交（示意用，可依系統改寫）</button>
+    </div>
+  </form>
+
+  <script>
+    try {
+    var LANG = {
+      'zh-TW': {
+        toc_title: '目錄導覽',
+        title: '第三方遊戲廠商安全評估問卷',
+        intro: '請貴司依據實際狀況詳實填寫本問卷，以便雙方進行安全與風險評估。若有補充說明，請使用各題之備註欄。',
+        basic_info: '基本資訊',
+        vendor_name: '廠商名稱', contact_name: '聯繫人姓名', contact_email: '聯繫人 Email', date: '填寫日期',
+        sec1: '一、基礎安全防護',
+        waf_legend: '1.1 WAF（Web Application Firewall）', waf_deploy_q: '1.1 是否已部署 WAF？', deployed: '已部署', not_deployed: '未部署', planned: '計畫中',
+        waf_owasp_q: '1.1.a 是否在 WAF 規則中強制攔截（Block）常見 OWASP Top 10 攻擊類型？', yes: '是', no: '否',
+        waf_bot_q: '1.1.b 是否啟用 Bot 防護（如機器人流量偵測與阻擋）？', waf_challenge_q: '1.1.c 是否啟用 Challenge 模式（如 CAPTCHA、JavaScript Challenge 等）？',
+        waf_custom_q: '1.1.d 是否有針對業務特性自訂 WAF 規則？', waf_type_q: '1.1.e WAF 類型（可複選）', waf_cloud: '雲端 WAF（如 Cloudflare、AWS WAF 等）', waf_onprem: '本地／自建 WAF', waf_cdn: 'CDN 內建 WAF', other: '其他',
+        waf_scope_q: '1.1.f WAF 主要保護範圍（例如：前台網站、API 等）', waf_comment_q: '1.1.g WAF 補充說明',
+        ratelimit_legend: '1.2 Rate Limit（流量／請求限制）', ratelimit_q: '1.2 是否有實施 Rate Limit？', implemented: '已實施', not_implemented: '未實施',
+        ratelimit_dim_q: '1.2.a Rate Limit 控制維度（可複選）', by_ip: '依 IP', by_account: '依帳號／玩家 ID', by_apikey: '依 API Key', by_endpoint: '依 Endpoint 路由', by_device: '依設備指紋／User-Agent',
+        ratelimit_rules_q: '1.2.b Rate Limit 具體限制示例', ratelimit_rules_help: '例如：每 IP 每分鐘最多 X 次請求、每 API Key 每秒 Y 次等。',
+        ratelimit_over_q: '1.2.c 超量請求的處理方式（可複選）', resp_429: '回傳錯誤碼（如 429）', temp_block: '暫時封鎖 IP／帳號', risk_watch: '加入風控觀察名單', ratelimit_comment_q: '1.2.d Rate Limit 補充說明',
+        ddos_legend: '1.3 DDoS 防護', ddos_q: '1.3 是否已部署 DDoS 防護？', ddos_type_q: '1.3.a DDoS 防護方式（可複選）', ddos_cloud: '雲端 DDoS 防護服務（如 Cloudflare、AWS Shield 等）', ddos_isp: 'ISP／機房提供防護', ddos_self: '自建流量清洗措施', ddos_blackhole: '流量黑洞／限流策略',
+        ddos_exp_q: '1.3.b 是否曾遭遇較大規模 DDoS 攻擊？如有，請簡述攻擊情況與處理方式。', ddos_comment_q: '1.3.c DDoS 防護補充說明',
+        sec2: '二、API 安全機制',
+        api_sign_legend: '2.1 API 簽名機制', api_sign_q: '2.1 是否有實施 API 簽名機制？', api_all: '已實施（全量 API）', api_partial: '部分實施（僅關鍵介面）', api_none: '未實施',
+        api_algo_q: '2.1.a 目前使用的 API 簽名算法', api_algo_help: '例如：HMAC-SHA256、RSA、ECDSA 等。',
+        api_replay_q: '2.1.b 是否有防重放機制？（可複選）', replay_ts: '使用時間戳＋過期時間', replay_nonce: '使用 Nonce／唯一請求 ID', replay_store: '伺服器端儲存短期 Nonce 防重複', replay_none: '尚未實施', api_sign_comment_q: '2.1.c API 簽名與防重放補充說明',
+        key_rot_legend: '2.2 Key Rotation 支援', key_rot_q: '2.2 是否支援 API Key Rotation（金鑰輪換）？', rot_seamless: '支持，可無縫切換新 Key', rot_downtime: '支持，但需短暫停機或中斷', rot_no: '不支持',
+        key_rot_mode_q: '2.2.a Key Rotation 的輪換方式', rot_dual: '同時啟用新舊兩組 Key（灰度切換）', rot_single: '僅單一 Key，有效期內需手動替換', key_rot_period_q: '2.2.b 建議的 Key 輪換週期（例如：每 3 個月、每 6 個月等）', key_rot_comment_q: '2.2.c Key Rotation 補充說明',
+        api_scope_legend: '2.3 API 權限分級', api_scope_q: '2.3 是否支援 API 權限分級？', support: '支持', partial: '部分支持', api_scope_types_q: '2.3.a 權限分級類型說明', api_scope_types_help: '例如：只讀、讀寫、資金相關、高危操作等。', api_keysplit_q: '2.3.b 是否支援不同 API Key 綁定不同功能模組（如投注／結算／報表分開）？', api_scope_comment_q: '2.3.c API 權限分級補充說明',
+        transport_legend: '2.4 傳輸加密與通訊安全', https_q: '2.4 是否強制使用 HTTPS（HTTPS only），禁止純 HTTP 存取 API？', https_yes: '是，全面強制', https_partial: '僅部分服務強制',
+        tls_q: '2.4.a API 服務所支援的 TLS 最低版本為何？', tls13: 'TLS 1.3', tls12: 'TLS 1.2', tls_low: 'TLS 1.1 或以下', unknown: '不確定',
+        mtls_q: '2.4.b 是否支援或強制使用 mTLS（雙向憑證驗證）？', mtls_required: '是，對合作方強制 mTLS', mtls_optional: '支援，但非強制',
+        cert_renew_q: '2.4.c 是否有 API 憑證自動輪換機制（例如透過 ACME / 自動化部署）？', cert_partial: '部分服務有',
+        http_fallback_q: '2.4.d API 是否允許 HTTP fallback（在特定情境下可使用 HTTP）？', http_no: '否，完全不允許', http_internal: '僅內部網路或測試環境允許', http_yes: '是，對外部也允許', transport_comment_q: '2.4.e 傳輸加密與通訊安全補充說明',
+        sec3: '三、生產環境與操作管控',
+        env_legend: '3.1 生產環境分權與環境隔離', env_q: '3.1 是否有開發／測試／生產環境隔離？', strict: '已實施嚴格隔離', partial_env: '部分實施隔離', none: '未明確隔離',
+        prod_access_q: '3.1.a 是否禁止開發人員直接連線生產資料庫或主機？', env_comment_q: '3.1.b 環境隔離與分權補充說明',
+        op_legend: '3.2 操作審批機制', op_q: '3.2 是否有正式的操作審批機制？', op_full: '已實施完整審批（含記錄）', op_partial: '僅針對部分敏感操作',
+        op_scope_q: '3.2.a 需經審批的操作範圍（可複選）', op_key: '金鑰／憑證發放與變更', op_config: '配置變更（含賠率、限額等）', op_release: '版本發布／回滾', op_batch: '批次資料匯入／更正', op_fund: '玩家帳務／資金手工調整',
+        op_flow_q: '3.2.b 操作審批流程簡述', op_comment_q: '3.2.c 操作審批補充說明',
+        account_legend: '3.3 離職／調崗帳號自動回收機制', account_q: '3.3 是否有離職／調崗帳號自動回收機制？', account_auto: '已有自動化流程', account_manual: '有人工流程，非自動化',
+        account_close_q: '3.3.a 帳號關閉時效', immediate: '即刻', in_1day: '1 天內', over_1day: '超過 1 天',
+        account_scope_q: '3.3.b 帳號回收涵蓋範圍（可複選）', account_backend: '後台管理帳號', account_ops: '系統維運／SSH／資料庫帳號', account_third: '第三方服務帳號（如雲平台）', account_comment_q: '3.3.c 帳號回收機制補充說明',
+        supply_legend: '3.4 供應鏈與人員安全', bg_check_q: '3.4 是否對關鍵職務員工進行背景調查（例如：財務、人員、系統管理員等）？', bg_all: '是，所有員工皆需', bg_key: '僅關鍵職務',
+        nda_q: '3.4.a 是否要求員工簽署保密協議（NDA 或合約條款）？', nda_yes: '是，所有相關人員皆需', nda_partial: '僅部分人員',
+        vpn_q: '3.4.b 是否限制遠端 VPN 存取（例如僅允許公司設備、MFA、多重驗證、特定地區 IP 等）？如有，請簡述。',
+        lp_q: '3.4.c 是否定期進行最小權限原則（Least Privilege）與帳號權限審查？', lp_quarterly: '是，每季一次', lp_yearly: '是，每年一次', 'lp_ad-hoc': '僅在人員異動時', lp_none: '尚未建立固定審查機制',
+        sec4: '四、網路與訪問控制',
+        ip_legend: '4.1 IP 白名單機制', ip_required_q: '4.1 合作方是否必須在 IP 白名單內才能存取貴司 API／後台？', ip_flow_q: '4.1.a IP 加白申請與變更流程（包含申請方式、審批角色、生效方式）',
+        ip_time_q: '4.1.b IP 加白預估生效時長', ip_instant: '即時／幾分鐘內', ip_1h: '1 小時內', ip_1d: '1 天內', ip_review_q: '4.1.c 是否定期檢視與清理不再使用的白名單 IP？', ip_comment_q: '4.1.d IP 白名單機制補充說明',
+        sec5: '五、資金與結算安全',
+        settlement_legend: '5.1 結算冪等機制', settlement_q: '5.1 是否保證同一 bet ID 僅能結算一次（冪等性）？', settlement_full: '是，具完全冪等保證', settlement_partial: '部分情況冪等',
+        settlement_way_q: '5.1.a 冪等實現方式（可複選）', settlement_unique: '以 bet ID 作為唯一鍵，重複請求直接拒絕／返回相同結果', settlement_store: '伺服器端記錄結算狀態與結果',
+        settlement_behavior_q: '5.1.b 收到重複結算請求時的回應行為', settlement_comment_q: '5.1.c 結算冪等機制補充說明',
+        fund_legend: '5.2 資金介面雙向確認', fund_q: '5.2 資金相關操作（如充值、扣款、派彩）是否支援雙方系統雙向確認機制？', fund_yes: '是，雙方系統互相確認後才視為最終成功', fund_oneway: '僅一方確認',
+        fund_flow_q: '5.2.a 請簡述資金雙向確認流程（含重試機制與失敗處理）。', fund_alert_q: '5.2.b 資金不一致時，是否有自動比對或告警機制？', have: '有', none_val: '無', fund_comment_q: '5.2.c 資金介面相關補充說明',
+        sec6: '六、對帳與風控',
+        recon_legend: '6.1 對帳機制（Reconciliation）', recon_q: '6.1 是否支持與我方建立正式對帳機制？', recon_standard: '支持，已有標準流程', recon_custom: '支持，可依合作需求客製', recon_no: '暫不支持',
+        recon_freq_q: '6.1.a 對帳頻率', realtime: '即時／準即時', hourly: '每小時', daily: '每日', weekly: '每周',
+        recon_method_q: '6.1.b 對帳方式（可複選）', recon_file: '檔案交換（如 SFTP、雲端儲存）', recon_api: '對帳 API 查詢', recon_report: '報表下載',
+        recon_incident_q: '6.1.c 對帳異常處理流程（包含責任與預計回應時效）。', recon_comment_q: '6.1.d 對帳機制補充說明',
+        risk_legend: '6.2 風控保障', risk_q: '6.2 貴司是否具備以下風控機制？（可複選）', risk_abnormal: '異常投注偵測', risk_high: '大額／高頻投注風控', risk_aml: '洗錢防制（AML）', risk_fraud: '欺詐防護（如盜刷／冒用）', risk_fund: '資金異常監控', risk_linked: '關聯帳號／組織化套利偵測',
+        risk_detail_q: '6.2.a 請說明上述風控機制的實際作法與規則。', risk_team_q: '6.2.b 是否有專門風控團隊或風控系統工具？如有，請簡要描述。', risk_comment_q: '6.2.c 風控相關補充說明',
+        sec7: '七、開發流程與變更管理',
+        sdlc_legend: '7.1 安全開發與變更管理', sdlc_q: '7.1 是否導入安全開發生命週期（SSDLC）相關流程？', code_review_q: '7.1.a 是否強制程式碼 Review 才能併入主幹／上線？',
+        sec_scan_q: '7.1.b 是否有自動化安全掃描（可複選）', sast: '靜態程式碼掃描（SAST）', sca: '依賴套件漏洞掃描（SCA）', container_scan: '容器映像檔掃描', scan_none: '尚未實施',
+        change_flow_q: '7.1.c 版本變更與發布流程簡述（含風險評估與回滾機制）。', change_comment_q: '7.1.d 開發與變更補充說明',
+        sec8: '八、弱點管理與滲透測試',
+        vuln_legend: '8.1 弱點管理', vuln_q: '8.1 是否定期對外部服務進行弱點掃描？', vuln_freq_q: '8.1.a 弱點掃描頻率', vuln_weekly: '每週', vuln_monthly: '每月', vuln_quarterly: '每季',
+        vuln_sla_q: '8.1.b 是否有漏洞修補 SLA（例如：高風險 7 天內修復）？如有，請說明。',
+        pentest_legend: '8.2 滲透測試', pentest_q: '8.2 是否進行定期滲透測試？', pentest_yearly: '每年委外', pentest_irregular: '不定期委外', pentest_internal: '內部自辦', pentest_none: '尚未實施',
+        pentest_report_q: '8.2.a 是否可提供最近一次滲透測試摘要或確認函（如有）？', pentest_provide: '可提供', pentest_no: '暫不提供', pentest_scope_q: '8.2.b 滲透測試涵蓋範圍（例如：Web / API / 後台 / App 等）',
+        sec9: '九、日誌、監控與事件處理',
+        audit_legend: '9.1 日誌與審計', audit_q: '9.1 是否對以下操作保留審計日誌？（可複選）', audit_login: '登入／登出', audit_role: '權限變更', audit_config: '配置變更（含賠率、限額等）', audit_fund: '資金操作（充值、扣款、派彩）', audit_adjust: '玩家帳務調整', log_retention_q: '9.1.a 日誌保存期限',
+        monitor_legend: '9.2 監控與事件處理', monitor_q: '9.2 是否 24/7 監控關鍵指標（如流量、錯誤率、異常投注、資金異常等）？',
+        soc_q: '9.2.a 是否有專門 SOC／安全團隊或外包監控服務？如有，請說明。', ir_q: '9.2.b 是否有正式資安事件處理流程（Incident Response Plan）？如有，請簡述與通知合作方時效。',
+        ir_sla_q: '9.2.c 發生重大資安事件時，最遲於多久內通知合作方？', ir_24h: '24 小時內', ir_72h: '72 小時內', ir_7d: '7 天內', ir_other: '其他（請於下方說明）',
+        ir_24h_q: '9.2.d 是否承諾於 24 小時內提供至少初步通報（包含影響範圍與暫時性管控措施）？',
+        ir_rca_q: '9.2.e 事件結束後，是否提供正式的 RCA（Root Cause Analysis）根因分析報告？', rca_case: '視情況提供', ir_comment_q: '9.2.f 事故通報 SLA 與 RCA 補充說明',
+        sec10: '十、資料保護與隱私',
+        data_legend: '10.1 資料最小化與脫敏', data_min_q: '10.1 是否遵守最小必要原則，只保留必要的玩家資料？', data_mask_q: '10.1.a 報表／對帳資料是否有脫敏處理？',
+        data_retention_legend: '10.2 資料保留與刪除', data_retention_q: '10.2 是否有正式的資料保留政策與自動刪除機制？如有，請概要說明與主要保留期限。',
+        sec11: '十一、備援、災難復原與業務持續',
+        backup_legend: '11.1 備份與演練', backup_q: '11.1 關鍵資料庫與交易資料備份頻率與保存位置（含是否異地備份）。', backup_drill_q: '11.1.a 是否定期進行備份還原演練？',
+        dr_legend: '11.2 災難復原目標', dr_q: '11.2 是否訂定 RPO / RTO 目標？如有，請寫明主要系統之 RPO / RTO。', dr_plan_q: '11.2.a 當單一機房／Region 故障時的應對方案。',
+        sec12: '十二、帳號、認證與權限管理',
+        mfa_legend: '12.1 認證與 MFA', mfa_q: '12.1 後台管理與關鍵系統是否強制啟用 MFA？', sso_q: '12.1.a 是否支援 SSO／企業 IdP（如 Azure AD、Okta）整合？',
+        rbac_legend: '12.2 權限管理與金鑰管理', rbac_q: '12.2 是否採用角色為基礎之權限控管（RBAC），並禁止共用帳號？', key_mgmt_q: '12.2.a 金鑰、密碼是否集中管理於安全服務（如 Vault、KMS），並具審計紀錄？',
+        sec13: '十三、遊戲風控與公平性',
+        game_risk_legend: '13.1 風控策略', game_risk_q: '13.1 是否對以下對象設置投注／賠付風控規則？（可複選）', single_player: '單玩家', single_ip: '單 IP', single_device: '單設備', single_agent: '單渠道／代理',
+        game_risk_detail_q: '13.1.a 對高頻／高額投注、套利、多帳號協同行為之偵測與處置機制說明。',
+        rng_legend: '13.2 遊戲公平性與 RNG 控管', rng_q: '13.2 遊戲結果／RNG 是否可能被內部人員任意操控？', rng_no: '否，已有技術與流程防範', rng_partial: '有潛在風險，部分可調整', rng_yes: '未特別限制',
+        rng_adjust_q: '13.2.a 對遊戲結果、賠率、返還率調整是否有審批與審計紀錄？請說明。',
+        sec14: '十四、其他補充說明',
+        other_legend: '14.1 其他補充說明', other_q: '14.1 請補充任何與安全、合規、對接相關的其他說明。',
+        sec15: '十五、附件清單',
+        attach_legend: '15.1 附件清單（如有）', attach_q: '15.1 可提供之附件（可複選）', attach_arch: '安全架構說明', attach_api: 'API 安全規範', attach_recon: '對帳流程文件', attach_risk: '風控白皮書', attach_pentest: '滲透測試／弱點掃描摘要報告', attach_bcp: 'BCP／DR 計畫摘要',
+        submit_btn: '提交表單'
+      },
+      'zh-CN': {
+        toc_title: '目录导航',
+        title: '第三方游戏厂商安全评估问卷',
+        intro: '请贵司依据实际状况详实填写本问卷，以便双方进行安全与风险评估。若有补充说明，请使用各题之备注栏。',
+        basic_info: '基本信息',
+        vendor_name: '厂商名称', contact_name: '联系人姓名', contact_email: '联系人 Email', date: '填写日期',
+        sec1: '一、基础安全防护',
+        waf_legend: '1.1 WAF（Web Application Firewall）', waf_deploy_q: '1.1 是否已部署 WAF？', deployed: '已部署', not_deployed: '未部署', planned: '计划中',
+        waf_owasp_q: '1.1.a 是否在 WAF 规则中强制拦截（Block）常见 OWASP Top 10 攻击类型？', yes: '是', no: '否',
+        waf_bot_q: '1.1.b 是否启用 Bot 防护（如机器人流量侦测与阻挡）？', waf_challenge_q: '1.1.c 是否启用 Challenge 模式（如 CAPTCHA、JavaScript Challenge 等）？',
+        waf_custom_q: '1.1.d 是否有针对业务特性自订 WAF 规则？', waf_type_q: '1.1.e WAF 类型（可复选）', waf_cloud: '云端 WAF（如 Cloudflare、AWS WAF 等）', waf_onprem: '本地／自建 WAF', waf_cdn: 'CDN 内置 WAF', other: '其他',
+        waf_scope_q: '1.1.f WAF 主要保护范围（例如：前台网站、API 等）', waf_comment_q: '1.1.g WAF 补充说明',
+        ratelimit_legend: '1.2 Rate Limit（流量／请求限制）', ratelimit_q: '1.2 是否有实施 Rate Limit？', implemented: '已实施', not_implemented: '未实施',
+        ratelimit_dim_q: '1.2.a Rate Limit 控制维度（可复选）', by_ip: '依 IP', by_account: '依账号／玩家 ID', by_apikey: '依 API Key', by_endpoint: '依 Endpoint 路由', by_device: '依设备指纹／User-Agent',
+        ratelimit_rules_q: '1.2.b Rate Limit 具体限制示例', ratelimit_rules_help: '例如：每 IP 每分钟最多 X 次请求、每 API Key 每秒 Y 次等。',
+        ratelimit_over_q: '1.2.c 超量请求的处理方式（可复选）', resp_429: '返回错误码（如 429）', temp_block: '暂时封锁 IP／账号', risk_watch: '加入风控观察名单', ratelimit_comment_q: '1.2.d Rate Limit 补充说明',
+        ddos_legend: '1.3 DDoS 防护', ddos_q: '1.3 是否已部署 DDoS 防护？', ddos_type_q: '1.3.a DDoS 防护方式（可复选）', ddos_cloud: '云端 DDoS 防护服务（如 Cloudflare、AWS Shield 等）', ddos_isp: 'ISP／机房提供防护', ddos_self: '自建流量清洗措施', ddos_blackhole: '流量黑洞／限流策略',
+        ddos_exp_q: '1.3.b 是否曾遭遇较大规模 DDoS 攻击？如有，请简述攻击情况与处理方式。', ddos_comment_q: '1.3.c DDoS 防护补充说明',
+        sec2: '二、API 安全机制',
+        api_sign_legend: '2.1 API 签名机制', api_sign_q: '2.1 是否有实施 API 签名机制？', api_all: '已实施（全量 API）', api_partial: '部分实施（仅关键接口）', api_none: '未实施',
+        api_algo_q: '2.1.a 目前使用的 API 签名算法', api_algo_help: '例如：HMAC-SHA256、RSA、ECDSA 等。',
+        api_replay_q: '2.1.b 是否有防重放机制？（可复选）', replay_ts: '使用时间戳＋过期时间', replay_nonce: '使用 Nonce／唯一请求 ID', replay_store: '服务器端储存短期 Nonce 防重复', replay_none: '尚未实施', api_sign_comment_q: '2.1.c API 签名与防重放补充说明',
+        key_rot_legend: '2.2 Key Rotation 支持', key_rot_q: '2.2 是否支持 API Key Rotation（密钥轮换）？', rot_seamless: '支持，可无缝切换新 Key', rot_downtime: '支持，但需短暂停机或中断', rot_no: '不支持',
+        key_rot_mode_q: '2.2.a Key Rotation 的轮换方式', rot_dual: '同时启用新旧两组 Key（灰度切换）', rot_single: '仅单一 Key，有效期内需手动替换', key_rot_period_q: '2.2.b 建议的 Key 轮换周期（例如：每 3 个月、每 6 个月等）', key_rot_comment_q: '2.2.c Key Rotation 补充说明',
+        api_scope_legend: '2.3 API 权限分级', api_scope_q: '2.3 是否支持 API 权限分级？', support: '支持', partial: '部分支持', api_scope_types_q: '2.3.a 权限分级类型说明', api_scope_types_help: '例如：只读、读写、资金相关、高危操作等。', api_keysplit_q: '2.3.b 是否支持不同 API Key 绑定不同功能模块（如投注／结算／报表分开）？', api_scope_comment_q: '2.3.c API 权限分级补充说明',
+        transport_legend: '2.4 传输加密与通讯安全', https_q: '2.4 是否强制使用 HTTPS（HTTPS only），禁止纯 HTTP 存取 API？', https_yes: '是，全面强制', https_partial: '仅部分服务强制',
+        tls_q: '2.4.a API 服务所支持的 TLS 最低版本为何？', tls13: 'TLS 1.3', tls12: 'TLS 1.2', tls_low: 'TLS 1.1 或以下', unknown: '不确定',
+        mtls_q: '2.4.b 是否支持或强制使用 mTLS（双向凭证验证）？', mtls_required: '是，对合作方强制 mTLS', mtls_optional: '支持，但非强制',
+        cert_renew_q: '2.4.c 是否有 API 凭证自动轮换机制（例如透过 ACME / 自动化部署）？', cert_partial: '部分服务有',
+        http_fallback_q: '2.4.d API 是否允许 HTTP fallback（在特定情境下可使用 HTTP）？', http_no: '否，完全不允许', http_internal: '仅内部网络或测试环境允许', http_yes: '是，对外部也允许', transport_comment_q: '2.4.e 传输加密与通讯安全补充说明',
+        sec3: '三、生产环境与操作管控',
+        env_legend: '3.1 生产环境分权与环境隔离', env_q: '3.1 是否有开发／测试／生产环境隔离？', strict: '已实施严格隔离', partial_env: '部分实施隔离', none: '未明确隔离',
+        prod_access_q: '3.1.a 是否禁止开发人员直接连线生产数据库或主机？', env_comment_q: '3.1.b 环境隔离与分权补充说明',
+        op_legend: '3.2 操作审批机制', op_q: '3.2 是否有正式的操作审批机制？', op_full: '已实施完整审批（含记录）', op_partial: '仅针对部分敏感操作',
+        op_scope_q: '3.2.a 需经审批的操作范围（可复选）', op_key: '密钥／凭证发放与变更', op_config: '配置变更（含赔率、限额等）', op_release: '版本发布／回滚', op_batch: '批次资料汇入／更正', op_fund: '玩家帐务／资金手工调整',
+        op_flow_q: '3.2.b 操作审批流程简述', op_comment_q: '3.2.c 操作审批补充说明',
+        account_legend: '3.3 离职／调岗账号自动回收机制', account_q: '3.3 是否有离职／调岗账号自动回收机制？', account_auto: '已有自动化流程', account_manual: '有人工流程，非自动化',
+        account_close_q: '3.3.a 账号关闭时效', immediate: '即刻', in_1day: '1 天内', over_1day: '超过 1 天',
+        account_scope_q: '3.3.b 账号回收涵盖范围（可复选）', account_backend: '后台管理账号', account_ops: '系统维运／SSH／数据库账号', account_third: '第三方服务账号（如云平台）', account_comment_q: '3.3.c 账号回收机制补充说明',
+        supply_legend: '3.4 供应链与人员安全', bg_check_q: '3.4 是否对关键职务员工进行背景调查（例如：财务、人员、系统管理员等）？', bg_all: '是，所有员工皆需', bg_key: '仅关键职务',
+        nda_q: '3.4.a 是否要求员工签署保密协议（NDA 或合约条款）？', nda_yes: '是，所有相关人员皆需', nda_partial: '仅部分人员',
+        vpn_q: '3.4.b 是否限制远端 VPN 存取（例如仅允许公司设备、MFA、多重验证、特定地区 IP 等）？如有，请简述。',
+        lp_q: '3.4.c 是否定期进行最小权限原则（Least Privilege）与账号权限审查？', lp_quarterly: '是，每季一次', lp_yearly: '是，每年一次', 'lp_ad-hoc': '仅在人员异动时', lp_none: '尚未建立固定审查机制',
+        sec4: '四、网络与访问控制',
+        ip_legend: '4.1 IP 白名单机制', ip_required_q: '4.1 合作方是否必须在 IP 白名单内才能存取贵司 API／后台？', ip_flow_q: '4.1.a IP 加白申请与变更流程（包含申请方式、审批角色、生效方式）',
+        ip_time_q: '4.1.b IP 加白预估生效时长', ip_instant: '即时／几分钟内', ip_1h: '1 小时内', ip_1d: '1 天内', ip_review_q: '4.1.c 是否定期检视与清理不再使用的白名单 IP？', ip_comment_q: '4.1.d IP 白名单机制补充说明',
+        sec5: '五、资金与结算安全',
+        settlement_legend: '5.1 结算幂等机制', settlement_q: '5.1 是否保证同一 bet ID 仅能结算一次（幂等性）？', settlement_full: '是，具完全幂等保证', settlement_partial: '部分情况幂等',
+        settlement_way_q: '5.1.a 幂等实现方式（可复选）', settlement_unique: '以 bet ID 作为唯一键，重复请求直接拒绝／返回相同结果', settlement_store: '服务器端记录结算状态与结果',
+        settlement_behavior_q: '5.1.b 收到重复结算请求时的回应行为', settlement_comment_q: '5.1.c 结算幂等机制补充说明',
+        fund_legend: '5.2 资金接口双向确认', fund_q: '5.2 资金相关操作（如充值、扣款、派彩）是否支持双方系统双向确认机制？', fund_yes: '是，双方系统互相确认后才视为最终成功', fund_oneway: '仅一方确认',
+        fund_flow_q: '5.2.a 请简述资金双向确认流程（含重试机制与失败处理）。', fund_alert_q: '5.2.b 资金不一致时，是否有自动比对或告警机制？', have: '有', none_val: '无', fund_comment_q: '5.2.c 资金接口相关补充说明',
+        sec6: '六、对账与风控',
+        recon_legend: '6.1 对账机制（Reconciliation）', recon_q: '6.1 是否支持与我方建立正式对账机制？', recon_standard: '支持，已有标准流程', recon_custom: '支持，可依合作需求客制', recon_no: '暂不支持',
+        recon_freq_q: '6.1.a 对账频率', realtime: '即时／准即时', hourly: '每小时', daily: '每日', weekly: '每周',
+        recon_method_q: '6.1.b 对账方式（可复选）', recon_file: '档案交换（如 SFTP、云端储存）', recon_api: '对账 API 查询', recon_report: '报表下载',
+        recon_incident_q: '6.1.c 对账异常处理流程（包含责任与预计回应时效）。', recon_comment_q: '6.1.d 对账机制补充说明',
+        risk_legend: '6.2 风控保障', risk_q: '6.2 贵司是否具备以下风控机制？（可复选）', risk_abnormal: '异常投注侦测', risk_high: '大额／高频投注风控', risk_aml: '洗钱防制（AML）', risk_fraud: '欺诈防护（如盗刷／冒用）', risk_fund: '资金异常监控', risk_linked: '关联账号／组织化套利侦测',
+        risk_detail_q: '6.2.a 请说明上述风控机制的实际作法与规则。', risk_team_q: '6.2.b 是否有专门风控团队或风控系统工具？如有，请简要描述。', risk_comment_q: '6.2.c 风控相关补充说明',
+        sec7: '七、开发流程与变更管理',
+        sdlc_legend: '7.1 安全开发与变更管理', sdlc_q: '7.1 是否导入安全开发生命周期（SSDLC）相关流程？', code_review_q: '7.1.a 是否强制程序码 Review 才能并入主干／上线？',
+        sec_scan_q: '7.1.b 是否有自动化安全扫描（可复选）', sast: '静态程序码扫描（SAST）', sca: '依赖套件漏洞扫描（SCA）', container_scan: '容器映像档扫描', scan_none: '尚未实施',
+        change_flow_q: '7.1.c 版本变更与发布流程简述（含风险评估与回滚机制）。', change_comment_q: '7.1.d 开发与变更补充说明',
+        sec8: '八、弱点管理与渗透测试',
+        vuln_legend: '8.1 弱点管理', vuln_q: '8.1 是否定期对外部服务进行弱点扫描？', vuln_freq_q: '8.1.a 弱点扫描频率', vuln_weekly: '每周', vuln_monthly: '每月', vuln_quarterly: '每季',
+        vuln_sla_q: '8.1.b 是否有漏洞修补 SLA（例如：高风险 7 天内修复）？如有，请说明。',
+        pentest_legend: '8.2 渗透测试', pentest_q: '8.2 是否进行定期渗透测试？', pentest_yearly: '每年委外', pentest_irregular: '不定期委外', pentest_internal: '内部自办', pentest_none: '尚未实施',
+        pentest_report_q: '8.2.a 是否可提供最近一次渗透测试摘要或确认函（如有）？', pentest_provide: '可提供', pentest_no: '暂不提供', pentest_scope_q: '8.2.b 渗透测试涵盖范围（例如：Web / API / 后台 / App 等）',
+        sec9: '九、日志、监控与事件处理',
+        audit_legend: '9.1 日志与审计', audit_q: '9.1 是否对以下操作保留审计日志？（可复选）', audit_login: '登入／登出', audit_role: '权限变更', audit_config: '配置变更（含赔率、限额等）', audit_fund: '资金操作（充值、扣款、派彩）', audit_adjust: '玩家帐务调整', log_retention_q: '9.1.a 日志保存期限',
+        monitor_legend: '9.2 监控与事件处理', monitor_q: '9.2 是否 24/7 监控关键指标（如流量、错误率、异常投注、资金异常等）？',
+        soc_q: '9.2.a 是否有专门 SOC／安全团队或外包监控服务？如有，请说明。', ir_q: '9.2.b 是否有正式资安事件处理流程（Incident Response Plan）？如有，请简述与通知合作方时效。',
+        ir_sla_q: '9.2.c 发生重大资安事件时，最迟于多久内通知合作方？', ir_24h: '24 小时内', ir_72h: '72 小时内', ir_7d: '7 天内', ir_other: '其他（请于下方说明）',
+        ir_24h_q: '9.2.d 是否承诺于 24 小时内提供至少初步通报（包含影响范围与暂时性管控措施）？',
+        ir_rca_q: '9.2.e 事件结束后，是否提供正式的 RCA（Root Cause Analysis）根因分析报告？', rca_case: '视情况提供', ir_comment_q: '9.2.f 事故通报 SLA 与 RCA 补充说明',
+        sec10: '十、资料保护与隐私',
+        data_legend: '10.1 资料最小化与脱敏', data_min_q: '10.1 是否遵守最小必要原则，只保留必要的玩家资料？', data_mask_q: '10.1.a 报表／对账资料是否有脱敏处理？',
+        data_retention_legend: '10.2 资料保留与删除', data_retention_q: '10.2 是否有正式的资料保留政策与自动删除机制？如有，请概要说明与主要保留期限。',
+        sec11: '十一、备援、灾难复原与业务持续',
+        backup_legend: '11.1 备份与演练', backup_q: '11.1 关键数据库与交易资料备份频率与保存位置（含是否异地备份）。', backup_drill_q: '11.1.a 是否定期进行备份还原演练？',
+        dr_legend: '11.2 灾难复原目标', dr_q: '11.2 是否订定 RPO / RTO 目标？如有，请写明主要系统之 RPO / RTO。', dr_plan_q: '11.2.a 当单一机房／Region 故障时的应对方案。',
+        sec12: '十二、账号、认证与权限管理',
+        mfa_legend: '12.1 认证与 MFA', mfa_q: '12.1 后台管理与关键系统是否强制启用 MFA？', sso_q: '12.1.a 是否支持 SSO／企业 IdP（如 Azure AD、Okta）整合？',
+        rbac_legend: '12.2 权限管理与密钥管理', rbac_q: '12.2 是否采用角色为基础之权限管控（RBAC），并禁止共用账号？', key_mgmt_q: '12.2.a 密钥、密码是否集中管理于安全服务（如 Vault、KMS），并具审计纪录？',
+        sec13: '十三、游戏风控与公平性',
+        game_risk_legend: '13.1 风控策略', game_risk_q: '13.1 是否对以下对象设置投注／赔付风控规则？（可复选）', single_player: '单玩家', single_ip: '单 IP', single_device: '单设备', single_agent: '单渠道／代理',
+        game_risk_detail_q: '13.1.a 对高频／高额投注、套利、多账号协同行为之侦测与处置机制说明。',
+        rng_legend: '13.2 游戏公平性与 RNG 管控', rng_q: '13.2 游戏结果／RNG 是否可能被内部人员任意操控？', rng_no: '否，已有技术与流程防范', rng_partial: '有潜在风险，部分可调整', rng_yes: '未特别限制',
+        rng_adjust_q: '13.2.a 对游戏结果、赔率、返还率调整是否有审批与审计纪录？请说明。',
+        sec14: '十四、其他补充说明',
+        other_legend: '14.1 其他补充说明', other_q: '14.1 请补充任何与安全、合规、对接相关的其他说明。',
+        sec15: '十五、附件清单',
+        attach_legend: '15.1 附件清单（如有）', attach_q: '15.1 可提供之附件（可复选）', attach_arch: '安全架构说明', attach_api: 'API 安全规范', attach_recon: '对账流程文件', attach_risk: '风控白皮书', attach_pentest: '渗透测试／弱点扫描摘要报告', attach_bcp: 'BCP／DR 计划摘要',
+        submit_btn: '提交表单'
+      },
+      'en': {
+        toc_title: 'Table of Contents',
+        title: 'Third-Party Vendor Security Assessment Questionnaire',
+        intro: 'Please complete this questionnaire accurately based on your actual practices to facilitate security and risk assessment. Use the remarks section for additional comments.',
+        basic_info: 'Basic Information',
+        vendor_name: 'Vendor Name', contact_name: 'Contact Name', contact_email: 'Contact Email', date: 'Date',
+        sec1: 'I. Basic Security',
+        waf_legend: '1.1 WAF (Web Application Firewall)', waf_deploy_q: '1.1 Is WAF deployed?', deployed: 'Deployed', not_deployed: 'Not Deployed', planned: 'Planned',
+        waf_owasp_q: '1.1.a Does WAF enforce block on common OWASP Top 10 attack types?', yes: 'Yes', no: 'No',
+        waf_bot_q: '1.1.b Is Bot protection enabled (e.g. bot traffic detection and blocking)?', waf_challenge_q: '1.1.c Is Challenge mode enabled (e.g. CAPTCHA, JavaScript Challenge)?',
+        waf_custom_q: '1.1.d Are custom WAF rules defined for business?', waf_type_q: '1.1.e WAF type (multi-select)', waf_cloud: 'Cloud WAF (e.g. Cloudflare, AWS WAF)', waf_onprem: 'On-premise WAF', waf_cdn: 'CDN built-in WAF', other: 'Other',
+        waf_scope_q: '1.1.f WAF protection scope (e.g. website, API)', waf_comment_q: '1.1.g WAF remarks',
+        ratelimit_legend: '1.2 Rate Limit', ratelimit_q: '1.2 Is Rate Limit implemented?', implemented: 'Implemented', not_implemented: 'Not Implemented',
+        ratelimit_dim_q: '1.2.a Rate Limit dimensions (multi-select)', by_ip: 'By IP', by_account: 'By Account / Player ID', by_apikey: 'By API Key', by_endpoint: 'By Endpoint', by_device: 'By Device / User-Agent',
+        ratelimit_rules_q: '1.2.b Rate Limit rules (e.g. X req/min per IP)', ratelimit_rules_help: 'E.g.: X requests per minute per IP, Y per API Key per second.',
+        ratelimit_over_q: '1.2.c Response when rate exceeded (multi-select)', resp_429: 'Return 429 error', temp_block: 'Temporary block', risk_watch: 'Add to risk watchlist', ratelimit_comment_q: '1.2.d Rate Limit remarks',
+        ddos_legend: '1.3 DDoS Protection', ddos_q: '1.3 Is DDoS protection deployed?', ddos_type_q: '1.3.a DDoS protection method (multi-select)', ddos_cloud: 'Cloud DDoS (e.g. Cloudflare, AWS Shield)', ddos_isp: 'ISP / DC protection', ddos_self: 'Self-built mitigation', ddos_blackhole: 'Blackhole / rate limiting',
+        ddos_exp_q: '1.3.b Have you experienced major DDoS attacks? If yes, describe.', ddos_comment_q: '1.3.c DDoS remarks',
+        sec2: 'II. API Security',
+        api_sign_legend: '2.1 API Signature', api_sign_q: '2.1 Is API signature implemented?', api_all: 'Full coverage', api_partial: 'Partial (critical APIs only)', api_none: 'Not implemented',
+        api_algo_q: '2.1.a API signature algorithm in use', api_algo_help: 'E.g.: HMAC-SHA256, RSA, ECDSA.',
+        api_replay_q: '2.1.b Anti-replay mechanism? (multi-select)', replay_ts: 'Timestamp + expiry', replay_nonce: 'Nonce / unique request ID', replay_store: 'Server-side Nonce storage', replay_none: 'Not implemented', api_sign_comment_q: '2.1.c API signature remarks',
+        key_rot_legend: '2.2 Key Rotation', key_rot_q: '2.2 Is API Key Rotation supported?', rot_seamless: 'Yes, seamless switch', rot_downtime: 'Yes, requires brief downtime', rot_no: 'No',
+        key_rot_mode_q: '2.2.a Key rotation method', rot_dual: 'Dual key (gray switch)', rot_single: 'Single key, manual replace', key_rot_period_q: '2.2.b Recommended rotation period (e.g. 3/6 months)', key_rot_comment_q: '2.2.c Key rotation remarks',
+        api_scope_legend: '2.3 API Permission Scope', api_scope_q: '2.3 Is API permission scoping supported?', support: 'Yes', partial: 'Partial', api_scope_types_q: '2.3.a Permission types', api_scope_types_help: 'E.g.: read-only, read-write, fund-related.', api_keysplit_q: '2.3.b Can different API Keys bind different modules (bet/settle/report)?', api_scope_comment_q: '2.3.c API scope remarks',
+        transport_legend: '2.4 Transport & Encryption', https_q: '2.4 Is HTTPS only enforced for API access?', https_yes: 'Yes, enforced', https_partial: 'Partial',
+        tls_q: '2.4.a Minimum TLS version?', tls13: 'TLS 1.3', tls12: 'TLS 1.2', tls_low: 'TLS 1.1 or lower', unknown: 'Unknown',
+        mtls_q: '2.4.b Is mTLS supported or required?', mtls_required: 'Required for partners', mtls_optional: 'Supported, not required',
+        cert_renew_q: '2.4.c Certificate auto-renewal (e.g. ACME)?', cert_partial: 'Partial',
+        http_fallback_q: '2.4.d Is HTTP fallback allowed?', http_no: 'No', http_internal: 'Internal/test only', http_yes: 'Yes, external', transport_comment_q: '2.4.e Transport remarks',
+        sec3: 'III. Prod & Operations',
+        env_legend: '3.1 Environment Isolation', env_q: '3.1 Dev/test/prod environment isolation?', strict: 'Strict', partial_env: 'Partial', none: 'None',
+        prod_access_q: '3.1.a Are devs blocked from direct prod DB/host access?', env_comment_q: '3.1.b Environment remarks',
+        op_legend: '3.2 Approval Process', op_q: '3.2 Formal operation approval process?', op_full: 'Full (with records)', op_partial: 'Partial for sensitive ops',
+        op_scope_q: '3.2.a Operations requiring approval (multi-select)', op_key: 'Key/cert issuance & change', op_config: 'Config change (odds, limits)', op_release: 'Release/rollback', op_batch: 'Batch data import/correct', op_fund: 'Manual fund/account adjust',
+        op_flow_q: '3.2.b Approval flow', op_comment_q: '3.2.c Approval remarks',
+        account_legend: '3.3 Account Revocation', account_q: '3.3 Offboarding account revocation process?', account_auto: 'Automated', account_manual: 'Manual',
+        account_close_q: '3.3.a Account close SLA', immediate: 'Immediate', in_1day: 'Within 1 day', over_1day: 'Over 1 day',
+        account_scope_q: '3.3.b Scope (multi-select)', account_backend: 'Backend admin', account_ops: 'Ops/SSH/DB', account_third: 'Third-party (cloud)', account_comment_q: '3.3.c Account revocation remarks',
+        supply_legend: '3.4 Supply Chain & Personnel', bg_check_q: '3.4 Background checks for key roles?', bg_all: 'All employees', bg_key: 'Key roles only',
+        nda_q: '3.4.a NDA / confidentiality agreement required?', nda_yes: 'All relevant', nda_partial: 'Partial',
+        vpn_q: '3.4.b Remote VPN restrictions? (e.g. corp device, MFA, geo-IP)',
+        lp_q: '3.4.c Least privilege review frequency?', lp_quarterly: 'Quarterly', lp_yearly: 'Annually', 'lp_ad-hoc': 'On turnover only', lp_none: 'No formal process',
+        sec4: 'IV. Network & Access',
+        ip_legend: '4.1 IP Whitelist', ip_required_q: '4.1 Must partners be on IP whitelist for API/backend?', ip_flow_q: '4.1.a IP whitelist request & change process',
+        ip_time_q: '4.1.b Expected time to whitelist', ip_instant: 'Immediate', ip_1h: 'Within 1 hour', ip_1d: 'Within 1 day', ip_review_q: '4.1.c Periodic whitelist review & cleanup?', ip_comment_q: '4.1.d IP whitelist remarks',
+        sec5: 'V. Funds & Settlement',
+        settlement_legend: '5.1 Settlement Idempotency', settlement_q: '5.1 Is same bet ID guaranteed single settlement?', settlement_full: 'Yes, fully idempotent', settlement_partial: 'Partial',
+        settlement_way_q: '5.1.a Idempotency implementation (multi-select)', settlement_unique: 'bet ID as unique key, reject duplicate', settlement_store: 'Server-side state record',
+        settlement_behavior_q: '5.1.b Response to duplicate settlement request', settlement_comment_q: '5.1.c Settlement remarks',
+        fund_legend: '5.2 Fund Two-Way Confirmation', fund_q: '5.2 Two-way confirmation for fund ops (deposit/withdraw/payout)?', fund_yes: 'Yes, both systems confirm', fund_oneway: 'One-way only',
+        fund_flow_q: '5.2.a Two-way confirmation flow', fund_alert_q: '5.2.b Auto comparison or alert on fund mismatch?', have: 'Yes', none_val: 'No', fund_comment_q: '5.2.c Fund remarks',
+        sec6: 'VI. Reconciliation & Risk',
+        recon_legend: '6.1 Reconciliation', recon_q: '6.1 Support formal reconciliation with us?', recon_standard: 'Yes, standard process', recon_custom: 'Yes, customizable', recon_no: 'No',
+        recon_freq_q: '6.1.a Reconciliation frequency', realtime: 'Real-time', hourly: 'Hourly', daily: 'Daily', weekly: 'Weekly',
+        recon_method_q: '6.1.b Reconciliation method (multi-select)', recon_file: 'File exchange (SFTP, cloud)', recon_api: 'Recon API', recon_report: 'Report download',
+        recon_incident_q: '6.1.c Recon exception handling', recon_comment_q: '6.1.d Reconciliation remarks',
+        risk_legend: '6.2 Risk Controls', risk_q: '6.2 Do you have the following risk controls? (multi-select)', risk_abnormal: 'Abnormal bet detection', risk_high: 'High-volume/freq limit', risk_aml: 'AML', risk_fraud: 'Fraud prevention', risk_fund: 'Fund anomaly monitoring', risk_linked: 'Linked account / arbitrage detection',
+        risk_detail_q: '6.2.a Describe risk control practices', risk_team_q: '6.2.b Dedicated risk team or tools?', risk_comment_q: '6.2.c Risk remarks',
+        sec7: 'VII. SDLC & Change',
+        sdlc_legend: '7.1 SDLC & Change', sdlc_q: '7.1 SSDLC process?', code_review_q: '7.1.a Mandatory code review before merge?',
+        sec_scan_q: '7.1.b Automated security scanning? (multi-select)', sast: 'SAST', sca: 'SCA (dependencies)', container_scan: 'Container image scan', scan_none: 'Not implemented',
+        change_flow_q: '7.1.c Change/release flow', change_comment_q: '7.1.d SDLC remarks',
+        sec8: 'VIII. Vulnerability & Pentest',
+        vuln_legend: '8.1 Vulnerability Management', vuln_q: '8.1 Regular vuln scanning on external services?', vuln_freq_q: '8.1.a Scan frequency', vuln_weekly: 'Weekly', vuln_monthly: 'Monthly', vuln_quarterly: 'Quarterly',
+        vuln_sla_q: '8.1.b Vuln remediation SLA (e.g. critical in 7 days)?',
+        pentest_legend: '8.2 Penetration Testing', pentest_q: '8.2 Regular penetration testing?', pentest_yearly: 'Annual external', pentest_irregular: 'Ad-hoc external', pentest_internal: 'Internal', pentest_none: 'Not implemented',
+        pentest_report_q: '8.2.a Can provide latest pentest summary?', pentest_provide: 'Yes', pentest_no: 'No', pentest_scope_q: '8.2.b Pentest scope (Web/API/admin/App)',
+        sec9: 'IX. Logging & Incident',
+        audit_legend: '9.1 Audit Logs', audit_q: '9.1 Audit logs for below? (multi-select)', audit_login: 'Login/logout', audit_role: 'Permission change', audit_config: 'Config change', audit_fund: 'Fund ops', audit_adjust: 'Account adjustment', log_retention_q: '9.1.a Log retention period',
+        monitor_legend: '9.2 Monitoring & Incident', monitor_q: '9.2 24/7 monitoring of key metrics?',
+        soc_q: '9.2.a SOC / security team or outsourced monitoring?', ir_q: '9.2.b Incident Response Plan & partner notification SLA?',
+        ir_sla_q: '9.2.c Max time to notify partners of major incident?', ir_24h: '24 hours', ir_72h: '72 hours', ir_7d: '7 days', ir_other: 'Other',
+        ir_24h_q: '9.2.d Commit to initial notification within 24h?',
+        ir_rca_q: '9.2.e Provide RCA report after incident?', rca_case: 'Case by case', ir_comment_q: '9.2.f Incident SLA remarks',
+        sec10: 'X. Data Protection',
+        data_legend: '10.1 Data Minimization', data_min_q: '10.1 Data minimization / necessity?', data_mask_q: '10.1.a Data masking for reports/recon?',
+        data_retention_legend: '10.2 Retention', data_retention_q: '10.2 Data retention policy & auto-deletion?',
+        sec11: 'XI. Backup & DR',
+        backup_legend: '11.1 Backup', backup_q: '11.1 Backup frequency & offsite?', backup_drill_q: '11.1.a Regular restore drill?',
+        dr_legend: '11.2 DR', dr_q: '11.2 RPO/RTO targets?', dr_plan_q: '11.2.a Single region failure response?',
+        sec12: 'XII. Auth & Access',
+        mfa_legend: '12.1 MFA', mfa_q: '12.1 MFA enforced for admin/critical systems?', sso_q: '12.1.a SSO / IdP (Azure AD, Okta)?',
+        rbac_legend: '12.2 RBAC & Key Mgmt', rbac_q: '12.2 RBAC, no shared accounts?', key_mgmt_q: '12.2.a Keys/secrets in Vault/KMS with audit?',
+        sec13: 'XIII. Game Risk & Fairness',
+        game_risk_legend: '13.1 Risk Policy', game_risk_q: '13.1 Risk rules for below? (multi-select)', single_player: 'Per player', single_ip: 'Per IP', single_device: 'Per device', single_agent: 'Per channel/agent',
+        game_risk_detail_q: '13.1.a High-freq/amount, arbitrage, multi-account detection?',
+        rng_legend: '13.2 RNG Fairness', rng_q: '13.2 Can insiders manipulate game result/RNG?', rng_no: 'No, technical & process controls', rng_partial: 'Partial risk', rng_yes: 'Not restricted',
+        rng_adjust_q: '13.2.a Approval & audit for result/odds/RTP changes?',
+        sec14: 'XIV. Other Notes',
+        other_legend: '14.1 Other Notes', other_q: '14.1 Any other security/compliance/integration notes?',
+        sec15: 'XV. Attachments',
+        attach_legend: '15.1 Attachments', attach_q: '15.1 Available attachments (multi-select)', attach_arch: 'Security architecture', attach_api: 'API security spec', attach_recon: 'Recon process', attach_risk: 'Risk whitepaper', attach_pentest: 'Pentest/vuln scan summary', attach_bcp: 'BCP/DR summary',
+        submit_btn: 'Submit'
+      }
+    };
+
+    var currentLang = 'zh-TW';
+    try {
+      currentLang = localStorage.getItem('form-lang') || 'zh-TW';
+    } catch (e) {}
+
+    function applyLang(lang) {
+      try {
+        currentLang = lang;
+        try { localStorage.setItem('form-lang', lang); } catch (e) {}
+        var t = LANG[lang] || LANG['zh-TW'];
+        if (!t) return;
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var k = el.getAttribute('data-i18n');
+          if (k && t[k] !== undefined) el.textContent = t[k];
+        }
+        var btns = document.querySelectorAll('.lang-switcher button');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].classList.toggle('active', btns[j].getAttribute('data-lang') === lang);
+        }
+        document.documentElement.lang = lang === 'zh-CN' ? 'zh-CN' : lang === 'en' ? 'en' : 'zh-TW';
+        if (t.title) document.title = t.title;
+      } catch (err) {
+        console.error('applyLang error:', err);
+      }
+    }
+    window.applyLang = applyLang;
+
+    function initLang() {
+      applyLang(currentLang);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLang);
+    } else {
+      initLang();
+    }
+    } catch (err) {
+      alert('語系腳本錯誤，請按 F12 開啟開發者工具查看 Console：' + err.message);
+      console.error(err);
+    }
+  </script>
+</body>
+</html>
